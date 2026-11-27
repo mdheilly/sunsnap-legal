@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2MZ4277X3M.fr.sunsnap.app"],
+        "components": [{ "/": "/j/*", "comment": "Invitation à une pellicule partagée" }]
+      }
+    ]
+  }
+}

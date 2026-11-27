@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rejoindre une pellicule SunSnap</title>
+<style>
+  :root { --bg: #16130f; --card: #120e0a; --cream: #f2e9d8; --sand: #cbb894; --orange: #ec9a28; --ink: #3a2314; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .brand { letter-spacing: 0.3em; font-weight: 800; color: var(--orange); font-size: 14px; margin: 0 0 28px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: var(--sand); font-size: 15px; line-height: 1.5; margin: 0 0 20px; }
+  .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 34px; letter-spacing: 0.12em;
+    background: var(--card); border: 1px solid rgba(242,233,216,0.12); border-radius: 14px; padding: 16px; margin: 0 0 24px; }
+  .btn { display: block; text-decoration: none; border-radius: 999px; padding: 14px; font-weight: 800;
+    font-size: 15px; margin: 0 0 10px; background: var(--orange); color: var(--ink); }
+  .ghost { background: transparent; color: var(--cream); border: 1px solid rgba(255,255,255,0.25); }
+  .note { font-size: 13px; margin-top: 18px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">SUNSNAP</p>
+  <h1 id="title">Tu es invité·e sur une pellicule</h1>
+  <p id="lead">Installe SunSnap, puis rouvre ce lien : la pellicule s’ouvrira toute seule.</p>
+  <div class="code" id="code" hidden></div>
+  <a class="btn" id="ios" hidden></a>
+  <a class="btn" id="android" hidden href="https://play.google.com/store/apps/details?id=fr.sunsnap.app"></a>
+  <a class="btn ghost" id="open" hidden></a>
+  <p class="note" id="note"></p>
+</main>
+<script>
+  // « Apple ID » de la fiche App Store Connect, à renseigner dès que l'app existe.
+  var APP_STORE_ID = '6840028062';
+
+  var fr = (navigator.language || '').toLowerCase().indexOf('fr') === 0;
+  var txt = fr ? {
+    title: 'Tu es invité·e sur une pellicule',
+    lead: 'Installe SunSnap, puis rouvre ce lien : la pellicule s’ouvrira toute seule.',
+    leadNoCode: 'Installe SunSnap pour rejoindre la pellicule de tes amis.',
+    ios: 'Télécharger sur l’App Store', iosSoon: 'Bientôt sur iPhone',
+    android: 'Télécharger sur Google Play', open: 'J’ai déjà l’app : ouvrir SunSnap',
+    note: 'Tu peux aussi toucher « Rejoindre une pellicule » dans l’app et taper ce code.'
+  } : {
+    title: 'You’re invited to a roll',
+    lead: 'Install SunSnap, then open this link again: the roll opens by itself.',
+    leadNoCode: 'Install SunSnap to join your friends’ roll.',
+    ios: 'Download on the App Store', iosSoon: 'Coming soon on iPhone',
+    android: 'Get it on Google Play', open: 'I already have the app: open SunSnap',
+    note: 'You can also tap “Join a roll” in the app and type this code.'
+  };
+  if (!fr) document.documentElement.lang = 'en';
+
+  var raw = new URLSearchParams(location.search).get('c') || '';
+  var code = /^[A-Za-z0-9]{6}$/.test(raw) ? raw.toUpperCase() : '';
+  var ua = navigator.userAgent;
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var isAndroid = /Android/.test(ua);
+
+  function show(id, label, href) {
+    var el = document.getElementById(id);
+    el.textContent = label;
+    if (href) el.href = href;
+    el.hidden = false;
+  }
+
+  document.title = txt.title + ' · SunSnap';
+  document.getElementById('title').textContent = txt.title;
+  document.getElementById('lead').textContent = code ? txt.lead : txt.leadNoCode;
+
+  if (!isAndroid) {
+    if (APP_STORE_ID) show('ios', txt.ios, 'https://apps.apple.com/app/id' + APP_STORE_ID);
+    else show('ios', txt.iosSoon);
+    if (!APP_STORE_ID) document.getElementById('ios').classList.add('ghost');
+  }
+  if (!isIos) show('android', txt.android);
+
+  if (code) {
+    document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
+    document.getElementById('code').hidden = false;
+    show('open', txt.open, 'sunsnap://join/' + code);
+    document.getElementById('note').textContent = txt.note;
+  }
+</script>
+</body>
+</html>

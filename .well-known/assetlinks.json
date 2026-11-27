@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.sunsnap.app",
+      "sha256_cert_fingerprints": ["9B:1B:94:C9:D3:31:26:C8:E2:B6:0D:64:7E:A9:73:71:67:7D:EB:2A:82:36:89:BD:53:6E:A9:A5:CB:63:52:2B"]
+    }
+  }
+]
