@@ -36,13 +36,18 @@
   <p class="note" id="note"></p>
 </main>
 <script>
-  // « Apple ID » de la fiche App Store Connect, à renseigner dès que l'app existe.
+  // « Apple ID » de la fiche App Store Connect.
   var APP_STORE_ID = '6840028062';
+  // À passer à true le jour où l'app est publiée sur l'App Store : avant,
+  // sa fiche n'existe pas pour le public.
+  var IOS_LIVE = false;
+  var PLAY_URL = 'https://play.google.com/store/apps/details?id=fr.sunsnap.app';
 
   var fr = (navigator.language || '').toLowerCase().indexOf('fr') === 0;
   var txt = fr ? {
     title: 'Tu es invité·e sur une pellicule',
     lead: 'Installe SunSnap, puis rouvre ce lien : la pellicule s’ouvrira toute seule.',
+    leadAndroid: 'Installe SunSnap : la pellicule s’ouvrira à son premier lancement.',
     leadNoCode: 'Installe SunSnap pour rejoindre la pellicule de tes amis.',
     ios: 'Télécharger sur l’App Store', iosSoon: 'Bientôt sur iPhone',
     android: 'Télécharger sur Google Play', open: 'J’ai déjà l’app : ouvrir SunSnap',
@@ -50,6 +55,7 @@
   } : {
     title: 'You’re invited to a roll',
     lead: 'Install SunSnap, then open this link again: the roll opens by itself.',
+    leadAndroid: 'Install SunSnap: the roll opens the first time you launch it.',
     leadNoCode: 'Install SunSnap to join your friends’ roll.',
     ios: 'Download on the App Store', iosSoon: 'Coming soon on iPhone',
     android: 'Get it on Google Play', open: 'I already have the app: open SunSnap',
@@ -72,14 +78,19 @@
 
   document.title = txt.title + ' · SunSnap';
   document.getElementById('title').textContent = txt.title;
-  document.getElementById('lead').textContent = code ? txt.lead : txt.leadNoCode;
+  document.getElementById('lead').textContent = !code ? txt.leadNoCode : isAndroid ? txt.leadAndroid : txt.lead;
+
+  // Google Play transmet ce code à l'app, qui ouvre la pellicule au premier
+  // lancement (lecture du référent d'installation).
+  var playUrl = code ? PLAY_URL + '&referrer=' + encodeURIComponent('c=' + code) : PLAY_URL;
+  var appStoreUrl = 'https://apps.apple.com/app/id' + APP_STORE_ID;
 
   if (!isAndroid) {
-    if (APP_STORE_ID) show('ios', txt.ios, 'https://apps.apple.com/app/id' + APP_STORE_ID);
+    if (IOS_LIVE) show('ios', txt.ios, appStoreUrl);
     else show('ios', txt.iosSoon);
-    if (!APP_STORE_ID) document.getElementById('ios').classList.add('ghost');
+    if (!IOS_LIVE) document.getElementById('ios').classList.add('ghost');
   }
-  if (!isIos) show('android', txt.android);
+  if (!isIos) show('android', txt.android, playUrl);
 
   if (code) {
     document.getElementById('code').textContent = code.slice(0, 3) + ' ' + code.slice(3);
@@ -87,6 +98,17 @@
     show('open', txt.open, 'sunsnap://join/' + code);
     document.getElementById('note').textContent = txt.note;
   }
+
+  // Téléphone sans l'app (sinon le lien l'aurait ouverte) : direction le bon
+  // store. La page reste dans l'historique, avec le code, si on revient.
+  // Android : un lien intent ouvre SunSnap s'il est installé, même une version
+  // qui ne connaît pas encore les liens sunsnap.fr, sinon Google Play.
+  var androidUrl = code
+    ? 'intent://join/' + code + '#Intent;scheme=sunsnap;package=fr.sunsnap.app;S.browser_fallback_url=' +
+      encodeURIComponent(playUrl) + ';end'
+    : playUrl;
+  var store = isAndroid ? androidUrl : isIos && IOS_LIVE ? appStoreUrl : '';
+  if (store) setTimeout(function () { location.href = store; }, 400);
 </script>
 </body>
 </html>
