@@ -5,7 +5,7 @@ title: Conditions d'utilisation — SunSnap
 
 # Conditions d'utilisation — SunSnap
 
-*Dernière mise à jour : 30 octobre 2026* · [English version below](#english)
+*Dernière mise à jour : 4 décembre 2026* · [English version below](#english)
 
 SunSnap est éditée par **MH Studio Europe**, marque de **DATADVISOR**, SASU au capital de 1 000 €, SIREN 948 167 416, 138 avenue Victor Hugo, 75016 Paris. Ces conditions s'appliquent aux pellicules partagées : tu les acceptes avant d'en créer ou d'en rejoindre une. Tu dois avoir au moins 13 ans.
 
@@ -30,9 +30,11 @@ Tu es responsable des photos que tu prends et que tu partages. Tu dois avoir le 
 
 ## Signaler
 
-Depuis la visionneuse, tu peux signaler une photo, ou une photo et son auteur. La photo est aussitôt masquée pour tous les membres, puis nous examinons le signalement. Tu peux aussi nous écrire à **mhstudioeurope@gmail.com**.
+Depuis la galerie ou la visionneuse, tu peux signaler une photo et son auteur. La photo est aussitôt masquée pour tous les membres, puis nous examinons le signalement. Tu peux aussi nous écrire à **mhstudioeurope@gmail.com**.
 
-Le créateur d'une pellicule peut en retirer un membre, et chacun peut quitter une pellicule à tout moment.
+Si l'une de tes photos est masquée après un signalement, l'application te prévient. Tu peux contester ce masquage en écrivant à **mhstudioeurope@gmail.com** (bouton « Contester ») : nous réexaminons la photo et te répondons. Si le signalement n'est pas fondé, la photo est rétablie pour toute la pellicule.
+
+Tu peux bloquer une personne : ses photos disparaissent de ton téléphone, dans toutes les pellicules, jusqu'à ce que tu la débloques dans les Réglages. Le créateur d'une pellicule peut en retirer un membre, et chacun peut quitter une pellicule à tout moment.
 
 ## Sanctions
 
@@ -52,7 +54,7 @@ Tes photos restent les tiennes. Tu autorises SunSnap à les héberger et à les 
 
 # Terms of use — SunSnap (English)
 
-*Last updated: October 30, 2026*
+*Last updated: December 4, 2026*
 
 SunSnap is published by **MH Studio Europe**, a brand of **DATADVISOR**, a French SASU with share capital of €1,000, SIREN 948 167 416, 138 avenue Victor Hugo, 75016 Paris. These terms apply to shared rolls: you accept them before creating or joining one. You must be at least 13 years old.
 
@@ -77,9 +79,11 @@ You are responsible for the photos you take and share. You must have the right t
 
 ## Reporting
 
-From the viewer, you can report a photo, or a photo and its author. The photo is hidden right away for all members, then we review the report. You can also write to **mhstudioeurope@gmail.com**.
+From the gallery or the viewer, you can report a photo and its author. The photo is hidden right away for all members, then we review the report. You can also write to **mhstudioeurope@gmail.com**.
 
-A roll's creator can remove a member, and anyone can leave a roll at any time.
+If one of your photos is hidden after a report, the app lets you know. You can appeal by writing to **mhstudioeurope@gmail.com** (the "Appeal" button): we review the photo again and reply to you. If the report wasn't justified, the photo is restored for the whole roll.
+
+You can block someone: their photos disappear from your phone, in every roll, until you unblock them in Settings. A roll's creator can remove a member, and anyone can leave a roll at any time.
 
 ## Enforcement
 
